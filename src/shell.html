@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>
+/* Apply saved theme before first paint (avoids flash). */
+(function () {
+  try {
+    var raw = localStorage.getItem('mealplanner.v1');
+    var t = raw && JSON.parse(raw).settings && JSON.parse(raw).settings.theme;
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) { /* storage unavailable or corrupt: fall back to system theme */ }
+})();
+</script>
+<title>Meal Planner</title>
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A5%97%3C/text%3E%3C/svg%3E">
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<a class="skip-link" href="#view">Skip to main content</a>
+<header class="app-header">
+  <a class="brand" href="#planner"><span class="brand-icon" aria-hidden="true">&#x1F957;</span><span>Meal Planner</span></a>
+  <nav class="nav" aria-label="Main">
+    <a href="#planner" data-route="planner"><span class="nav-icon" aria-hidden="true">&#x1F4C5;</span><span>Planner</span></a>
+    <a href="#recipes" data-route="recipes"><span class="nav-icon" aria-hidden="true">&#x1F4D6;</span><span>Recipes</span></a>
+    <a href="#grocery" data-route="grocery"><span class="nav-icon" aria-hidden="true">&#x1F6D2;</span><span>Grocery</span></a>
+    <a href="#pantry" data-route="pantry"><span class="nav-icon" aria-hidden="true">&#x1F96B;</span><span>Pantry</span></a>
+    <a href="#settings" data-route="settings"><span class="nav-icon" aria-hidden="true">&#x2699;&#xFE0F;</span><span>Settings</span></a>
+  </nav>
+  <div class="header-actions">
+    <button type="button" id="theme-toggle" class="btn btn-icon" aria-label="Toggle theme" title="Toggle theme"><span aria-hidden="true">&#x1F313;</span></button>
+  </div>
+</header>
+<div id="banner" role="alert"></div>
+<main id="view" tabindex="-1"></main>
+<div id="toast" aria-live="polite"></div>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<script>
+/*__JS__*/
+</script>
+</body>
+</html>
